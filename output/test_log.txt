@@ -1,0 +1,52 @@
+Python 3.13.18 | range 0-100 | interval 1:00:00
+sha256 882768d7f0779be4cabeb377753d2ab18d0bb72eb75abc79c18929444b9c66af  data-dictionary.csv
+sha256 37ce42d275e1eadc391ef49f8a0b45c559d60f0687ddba4bd2c291f7d2a4a1ab  mock-input.json
+sha256 6f5d8d56d99f12ff550b38f4541d94d1ff35ab2aa442d00bc5d5c5357cc0eaea  practice-data.csv
+sha256 559469c6637a84f024cab3552f16cf0371316e75826635384aa369fcbcae8f7e  validation-template.csv
+
+[T01] PASS - Normal input
+  input:    input/original/practice-data.csv
+  expected: exit=0 rows=24 normal=11 above=13 rejected=0 missing=0
+  observed: exit=0 rows=24 normal=11 above=13 rejected=0 missing=0
+
+[T02] PASS - Missing or empty input: empty file
+  input:    input/synthetic/synthetic_empty.csv
+  expected: exit=2 INPUT ERROR: EMPTY_INPUT
+  observed: exit=2 INPUT ERROR: EMPTY_INPUT
+
+[T03] PASS - Constraint violation: outside 0-100, plus boundaries
+  input:    input/synthetic/synthetic_out_of_range.csv
+  expected: ['OUT_OF_RANGE_VALUE', 'OUT_OF_RANGE_VALUE', 'OUT_OF_RANGE_THRESHOLD', 'NORMAL', 'ABOVE_THRESHOLD', 'NORMAL']
+  observed: ['OUT_OF_RANGE_VALUE', 'OUT_OF_RANGE_VALUE', 'OUT_OF_RANGE_THRESHOLD', 'NORMAL', 'ABOVE_THRESHOLD', 'NORMAL']
+
+[T04] PASS - Header only, no samples
+  input:    input/synthetic/synthetic_header_only.csv
+  expected: exit=2 INPUT ERROR: EMPTY_INPUT
+  observed: exit=2 INPUT ERROR: EMPTY_INPUT
+
+[T05] PASS - Missing fields are reported, not filled
+  input:    input/synthetic/synthetic_missing_fields.csv
+  expected: ['MISSING_VALUE', 'MISSING_THRESHOLD', 'MISSING_SENSOR', 'MISSING_TIMESTAMP', 'NORMAL']
+  observed: ['MISSING_VALUE', 'MISSING_THRESHOLD', 'MISSING_SENSOR', 'MISSING_TIMESTAMP', 'NORMAL']
+
+[T06] PASS - Missing samples (rows 5, 6, 12 removed)
+  input:    input/synthetic/synthetic_missing_samples.csv
+  expected: [('SAMPLE-0004', 'SAMPLE-0007', 2), ('SAMPLE-0011', 'SAMPLE-0013', 1)]
+  observed: [('SAMPLE-0004', 'SAMPLE-0007', 2), ('SAMPLE-0011', 'SAMPLE-0013', 1)]
+
+[T07] PASS - Invalid type, timestamp, sensor, duplicate ID
+  input:    input/synthetic/synthetic_invalid_values.csv
+  expected: ['INVALID_NUMBER_VALUE', 'INVALID_NUMBER_VALUE', 'INVALID_NUMBER_VALUE', 'BAD_TIMESTAMP', 'UNKNOWN_SENSOR', 'NORMAL', 'DUPLICATE_ID']
+  observed: ['INVALID_NUMBER_VALUE', 'INVALID_NUMBER_VALUE', 'INVALID_NUMBER_VALUE', 'BAD_TIMESTAMP', 'UNKNOWN_SENSOR', 'NORMAL', 'DUPLICATE_ID']
+
+[T08] PASS - Above-threshold sample numbers
+  input:    input/original/practice-data.csv
+  expected: [3, 4, 7, 8, 9, 12, 14, 15, 18, 19, 21, 23, 24]
+  observed: [3, 4, 7, 8, 9, 12, 14, 15, 18, 19, 21, 23, 24]
+
+[T09] PASS - JSON input matches CSV input
+  input:    input/original/mock-input.json
+  expected: True
+  observed: True
+
+9/9 passed

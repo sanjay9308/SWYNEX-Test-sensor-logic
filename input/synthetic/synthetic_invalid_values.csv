@@ -1,0 +1,8 @@
+sample_id,timestamp,sensor,value,threshold,status
+SYN-0001,2026-01-03T00:00:00Z,voltage,abc,60,open
+SYN-0002,2026-01-03T01:00:00Z,voltage,NaN,60,open
+SYN-0003,2026-01-03T02:00:00Z,voltage,inf,60,open
+SYN-0004,not-a-time,voltage,42,60,open
+SYN-0005,2026-01-03T04:00:00Z,pressure,42,60,open
+SYN-0006,2026-01-03T05:00:00Z,voltage,42,60,open
+SYN-0006,2026-01-03T06:00:00Z,voltage,42,60,open
